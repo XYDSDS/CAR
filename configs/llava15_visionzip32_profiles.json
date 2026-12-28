@@ -1,0 +1,47 @@
+{
+  "model": "liuhaotian/llava-v1.5-7b",
+  "original_visual_tokens": 576,
+  "dominant_tokens": 27,
+  "contextual_tokens": 5,
+  "retained_visual_tokens": 32,
+  "profile": "hard",
+  "key_scope": "prompt_text",
+  "query_scope": "answer_queries",
+  "tasks": {
+    "gqa": {
+      "lmms_task": "gqa",
+      "layers": "6-21",
+      "beta": 0.5
+    },
+    "pope": {
+      "lmms_task": "pope",
+      "layers": "8-19",
+      "beta": 2.0
+    },
+    "mme": {
+      "lmms_task": "mme",
+      "layers": "6-15",
+      "beta": 0.5
+    },
+    "mmbench_en": {
+      "lmms_task": "mmbench_en_test",
+      "layers": "6-13",
+      "beta": 1.0
+    },
+    "mmbench_cn": {
+      "lmms_task": "mmbench_cn_test",
+      "layers": "6-13",
+      "beta": 0.5
+    },
+    "scienceqa_img": {
+      "lmms_task": "scienceqa_img",
+      "layers": "6-11",
+      "beta": 1.0
+    },
+    "chartqa": {
+      "lmms_task": "chartqa",
+      "layers": "24-29",
+      "beta": 1.0
+    }
+  }
+}

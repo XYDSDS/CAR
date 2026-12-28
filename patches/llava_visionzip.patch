@@ -1,0 +1,69 @@
+diff --git a/llava/__init__.py b/llava/__init__.py
+index 4d1f016..46bf21f 100644
+--- a/llava/__init__.py
++++ b/llava/__init__.py
+@@ -1 +1 @@
+-from .model import LlavaLlamaForCausalLM
++from .model.language_model.llava_llama import LlavaLlamaForCausalLM
+diff --git a/llava/mm_utils.py b/llava/mm_utils.py
+index de97345..ac0b0cd 100644
+--- a/llava/mm_utils.py
++++ b/llava/mm_utils.py
+@@ -6,7 +6,7 @@
+ import ast
+ 
+ from transformers import StoppingCriteria
+-from llava.constants import IMAGE_TOKEN_INDEX
++from visionzip.Llava.llava.constants import IMAGE_TOKEN_INDEX
+ 
+ 
+ def select_best_resolution(original_size, possible_resolutions):
+diff --git a/llava/model/builder.py b/llava/model/builder.py
+index e3d5082..e01c339 100644
+--- a/llava/model/builder.py
++++ b/llava/model/builder.py
+@@ -19,8 +19,8 @@
+ 
+ from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig, BitsAndBytesConfig
+ import torch
+-from llava.model import *
+-from llava.constants import DEFAULT_IMAGE_PATCH_TOKEN, DEFAULT_IM_START_TOKEN, DEFAULT_IM_END_TOKEN
++from visionzip.Llava.llava.model import *
++from visionzip.Llava.llava.constants import DEFAULT_IMAGE_PATCH_TOKEN, DEFAULT_IM_START_TOKEN, DEFAULT_IM_END_TOKEN
+ 
+ 
+ def load_pretrained_model(model_path, model_base, model_name, load_8bit=False, load_4bit=False, device_map="auto", device="cuda", use_flash_attn=False, **kwargs):
+@@ -97,7 +97,6 @@ def load_from_hf(repo_id, filename, subfolder=None):
+                 tokenizer = AutoTokenizer.from_pretrained(model_base, use_fast=False)
+                 cfg_pretrained = AutoConfig.from_pretrained(model_path)
+                 model = LlavaLlamaForCausalLM.from_pretrained(model_base, low_cpu_mem_usage=True, config=cfg_pretrained, **kwargs)
+-
+             mm_projector_weights = torch.load(os.path.join(model_path, 'mm_projector.bin'), map_location='cpu')
+             mm_projector_weights = {k: v.to(torch.float16) for k, v in mm_projector_weights.items()}
+             model.load_state_dict(mm_projector_weights, strict=False)
+@@ -154,7 +153,8 @@ def load_from_hf(repo_id, filename, subfolder=None):
+ 
+         vision_tower = model.get_vision_tower()
+         if not vision_tower.is_loaded:
+-            vision_tower.load_model(device_map=device_map)
++            vision_tower.load_model(device_map=None)
++            vision_tower.to(device=device, dtype=torch.float16)
+         if device_map != 'auto':
+             vision_tower.to(device=device_map, dtype=torch.float16)
+         image_processor = vision_tower.image_processor
+diff --git a/llava/model/llava_arch.py b/llava/model/llava_arch.py
+index d71650e..ced8950 100644
+--- a/llava/model/llava_arch.py
++++ b/llava/model/llava_arch.py
+@@ -21,9 +21,9 @@
+ from .multimodal_encoder.builder import build_vision_tower
+ from .multimodal_projector.builder import build_vision_projector
+ 
+-from llava.constants import IGNORE_INDEX, IMAGE_TOKEN_INDEX, DEFAULT_IMAGE_PATCH_TOKEN, DEFAULT_IM_START_TOKEN, DEFAULT_IM_END_TOKEN
++from visionzip.Llava.llava.constants import IGNORE_INDEX, IMAGE_TOKEN_INDEX, DEFAULT_IMAGE_PATCH_TOKEN, DEFAULT_IM_START_TOKEN, DEFAULT_IM_END_TOKEN
+ 
+-from llava.mm_utils import get_anyres_image_grid_shape
++from visionzip.Llava.llava.mm_utils import get_anyres_image_grid_shape
+ 
+ 
+ class LlavaMetaModel:

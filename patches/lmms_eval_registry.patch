@@ -1,0 +1,11 @@
+diff --git a/lmms_eval/models/__init__.py b/lmms_eval/models/__init__.py
+--- a/lmms_eval/models/__init__.py
++++ b/lmms_eval/models/__init__.py
+@@ -60,6 +60,7 @@ AVAILABLE_SIMPLE_MODELS = {
+     "llava_sglang": "LlavaSglang",
+     "llava_vid": "LlavaVid",
+     "llava": "Llava",
++    "llava_visionzip_reweight": "LlavaVisionZipReweight",
+     "litellm": "LiteLLMCompatible",
+     "longva": "LongVA",
+     "mantis": "Mantis",
